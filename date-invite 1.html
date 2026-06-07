@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Invitation 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #1a0533 0%, #3b0764 30%, #6d1b7b 60%, #c2185b 100%);
+  position: relative;
+}
+
+/* ── ANIMATED GRADIENT ORBS ── */
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #ff4fc8, #7c3aed);
+  top: -100px; left: -100px;
+  animation: orb1 8s ease-in-out infinite alternate;
+}
+body::after {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, #06b6d4, #7c3aed);
+  bottom: -80px; right: -80px;
+  animation: orb2 10s ease-in-out infinite alternate;
+}
+@keyframes orb1 { to { transform: translate(60px, 80px) scale(1.1); } }
+@keyframes orb2 { to { transform: translate(-50px, -60px) scale(1.15); } }
+
+.orb3 {
+  position: fixed;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #f43f5e, #a855f7);
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.3;
+  top: 40%; left: 40%;
+  pointer-events: none;
+  z-index: 0;
+  animation: orb3 12s ease-in-out infinite alternate;
+}
+@keyframes orb3 { to { transform: translate(40px, -40px) scale(0.9); } }
+
+/* ── FLOATING PARTICLES ── */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  animation: particleFloat linear infinite;
+  font-size: 1rem;
+  opacity: 0;
+}
+@keyframes particleFloat {
+  0%   { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-5vh) rotate(360deg); opacity: 0; }
+}
+
+/* ── GLASS CARD ── */
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 28px;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255,255,255,0.2);
+}
+
+/* ── SCREENS ── */
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 2rem 1.2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.6s cubic-bezier(.22,.68,0,1.2) both;
+}
+.screen.active { display: flex; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── TYPOGRAPHY ── */
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+.label-text {
+  color: rgba(255,255,255,0.55);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* ── BUTTONS ── */
+.btn-glow {
+  display: block; width: 100%;
+  background: linear-gradient(135deg, #e879f9, #c026d3, #9333ea);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 24px rgba(192,38,211,0.55), 0 4px 16px rgba(0,0,0,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-glow::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+  border-radius: 50px;
+}
+.btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(192,38,211,0.7), 0 8px 24px rgba(0,0,0,0.35); }
+.btn-glow:active { transform: scale(0.97); }
+
+.btn-ghost {
+  display: block; width: 100%;
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.75);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.14); color: #fff; }
+
+/* ══════════════════════════════════════
+   SCREEN 1 – HOME
+══════════════════════════════════════ */
+#home .card {
+  max-width: 380px; width: 100%;
+  padding: 2.8rem 2.2rem;
+  text-align: center;
+}
+.pulse-emoji {
+  font-size: 3.8rem;
+  display: block;
+  margin-bottom: 1.2rem;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1) rotate(-3deg)} }
+
+#home h1 { font-size: 2.2rem; line-height: 1.2; margin-bottom: 0.7rem; }
+#home .sub { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 2.2rem; }
+.btn-row { display: flex; flex-direction: column; gap: 0.75rem; }
+
+#no-btn {
+  position: relative;
+  transition: left 0.18s cubic-bezier(.22,.68,0,1.3),
+              top 0.18s cubic-bezier(.22,.68,0,1.3),
+              transform 0.25s ease,
+              opacity 0.25s;
+}
+
+/* ══════════════════════════════════════
+   SCREEN 2 – RESTAURANT PICK
+══════════════════════════════════════ */
+#pick .card {
+  max-width: 400px; width: 100%;
+  padding: 2rem 1.8rem;
+}
+#pick h2 { font-size: 1.8rem; text-align: center; margin-bottom: 0.4rem; }
+#pick .sub { color: rgba(255,255,255,0.55); font-size: 0.9rem; text-align: center; margin-bottom: 1.5rem; }
+
+.place-list { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.6rem; }
+.place-item {
+  display: flex; align-items: center; gap: 1rem;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.place-item:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(232,121,249,0.5);
+  transform: translateX(4px);
+}
+.place-item.selected {
+  background: rgba(192,38,211,0.25);
+  border-color: #e879f9;
+  box-shadow: 0 0 16px rgba(232,121,249,0.3);
+}
+.place-emoji { font-size: 1.8rem; flex-shrink: 0; }
+.place-name { color: #fff; font-weight: 500; font-size: 0.95rem; }
+
+/* ══════════════════════════════════════
+   SCREEN 3 – DATE PICK
+══════════════════════════════════════ */
+#pickdate .card {
+  max-width: 360px; width: 100%;
+  padding: 2rem 1.8rem;
+}
+#pickdate h2 { font-size: 1.8rem; text-align: center; margin-bottom: 0.4rem; }
+.chosen-place {
+  text-align: center;
+  color: #f0abfc;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.glass-input-wrap { margin-bottom: 1.4rem; }
+.glass-input {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.85rem 1.1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color-scheme: dark;
+}
+.glass-input:focus {
+  border-color: #e879f9;
+  box-shadow: 0 0 16px rgba(232,121,249,0.3);
+}
+
+/* ══════════════════════════════════════
+   SCREEN 4 – TIME PICK
+══════════════════════════════════════ */
+#picktime .card {
+  max-width: 360px; width: 100%;
+  padding: 2rem 1.8rem;
+}
+#picktime h2 { font-size: 1.8rem; text-align: center; margin-bottom: 0.4rem; }
+
+/* ══════════════════════════════════════
+   SCREEN 5 – CONFIRM
+══════════════════════════════════════ */
+#confirm .card {
+  max-width: 380px; width: 100%;
+  padding: 2.2rem 2rem;
+  text-align: center;
+}
+#confirm h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+#confirm .sub { color: rgba(255,255,255,0.55); font-size: 0.88rem; margin-bottom: 1.6rem; }
+
+.summary-glass {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.6rem;
+  text-align: left;
+}
+.summary-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  font-size: 0.95rem;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row .icon { font-size: 1.2rem; flex-shrink: 0; }
+.summary-row .val { font-weight: 500; }
+
+/* ══════════════════════════════════════
+   SCREEN 6 – SUCCESS
+══════════════════════════════════════ */
+#success .card {
+  max-width: 360px; width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.success-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: bounce 0.8s ease infinite alternate;
+}
+@keyframes bounce { from{transform:scale(1)} to{transform:scale(1.15) rotate(5deg)} }
+#success h2 { font-size: 2rem; margin-bottom: 0.6rem; }
+#success p { color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 1.7; }
+
+/* ── CONFETTI ── */
+.confetti-piece {
+  position: fixed;
+  width: 10px; height: 10px;
+  top: -20px; z-index: 999;
+  pointer-events: none;
+  border-radius: 2px;
+  animation: cfFall linear forwards;
+}
+@keyframes cfFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+/* ── STEP DOTS ── */
+.step-dots {
+  display: flex; gap: 0.5rem; margin-bottom: 1.5rem; justify-content: center;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  transition: background 0.3s, transform 0.3s;
+}
+.dot.active { background: #e879f9; transform: scale(1.3); }
+.dot.done   { background: rgba(232,121,249,0.5); }
+</style>
+</head>
+<body>
+
+<div class="orb3"></div>
+
+<!-- SCREEN 1: HOME -->
+<div class="screen active" id="home">
+  <div class="glass card">
+    <span class="pulse-emoji">💌</span>
+    <h1 class="display">Will you go on a date with me?</h1>
+    <p class="sub">I have something really special planned for us ✨</p>
+    <div class="btn-row">
+      <button class="btn-glow" onclick="goTo('pick')">🥰 Yes, I'd love to!</button>
+      <button class="btn-ghost" id="no-btn" onclick="dodgeNo(event)">😅 No</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2: PICK RESTAURANT -->
+<div class="screen" id="pick">
+  <div class="glass card">
+    <div class="step-dots">
+      <div class="dot active" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+      <div class="dot" id="d4"></div>
+    </div>
+    <h2 class="display">Where shall we eat? 🍽️</h2>
+    <p class="sub">Pick a place you'd love</p>
+    <div class="place-list">
+      <div class="place-item" onclick="selectPlace(this,'Imperio Restaurant HSR','🍽️')">
+        <span class="place-emoji">🍽️</span>
+        <span class="place-name">Imperio Restaurant, HSR</span>
+      </div>
+      <div class="place-item" onclick="selectPlace(this,'Jalandhar Street, Koramangala','🛣️')">
+        <span class="place-emoji">🛣️</span>
+        <span class="place-name">Jalandhar Street, Koramangala</span>
+      </div>
+      <div class="place-item" onclick="selectPlace(this,'HSR High Street 2.0','🌆')">
+        <span class="place-emoji">🌆</span>
+        <span class="place-name">HSR High Street 2.0</span>
+      </div>
+      <div class="place-item" onclick="selectPlace(this,'Meghna Biryani','🍛')">
+        <span class="place-emoji">🍛</span>
+        <span class="place-name">Meghna Biryani</span>
+      </div>
+    </div>
+    <button class="btn-glow" id="nextToDate" onclick="goTo('pickdate')" style="opacity:0.4;pointer-events:none;">Next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 3: PICK DATE -->
+<div class="screen" id="pickdate">
+  <div class="glass card">
+    <div class="step-dots">
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+    <h2 class="display">Pick a date 📅</h2>
+    <div class="chosen-place" id="chosenPlace1"></div>
+    <div class="glass-input-wrap">
+      <div class="label-text">Choose the date</div>
+      <input class="glass-input" type="date" id="pickedDate" onchange="checkDate()" />
+    </div>
+    <button class="btn-glow" id="nextToTime" onclick="goTo('picktime')" style="opacity:0.4;pointer-events:none;">Next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 4: PICK TIME -->
+<div class="screen" id="picktime">
+  <div class="glass card">
+    <div class="step-dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+    <h2 class="display">Pick a time ⏰</h2>
+    <div class="chosen-place" id="chosenPlace2"></div>
+    <div class="glass-input-wrap">
+      <div class="label-text">Choose the time</div>
+      <input class="glass-input" type="time" id="pickedTime" onchange="checkTime()" />
+    </div>
+    <button class="btn-glow" id="nextToConfirm" onclick="goTo('confirm')" style="opacity:0.4;pointer-events:none;">Next →</button>
+  </div>
+</div>
+
+<!-- SCREEN 5: CONFIRM -->
+<div class="screen" id="confirm">
+  <div class="glass card">
+    <div class="step-dots">
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot done"></div>
+      <div class="dot active"></div>
+    </div>
+    <h2 class="display">Looks perfect! 💜</h2>
+    <p class="sub">Here's your plan — tap confirm to send it!</p>
+    <div class="summary-glass">
+      <div class="summary-row"><span class="icon">📍</span><span class="val" id="sumPlace"></span></div>
+      <div class="summary-row"><span class="icon">📅</span><span class="val" id="sumDate"></span></div>
+      <div class="summary-row"><span class="icon">⏰</span><span class="val" id="sumTime"></span></div>
+    </div>
+    <button class="btn-glow" onclick="sendConfirm()">💌 Confirm!</button>
+  </div>
+</div>
+
+<!-- SCREEN 6: SUCCESS -->
+<div class="screen" id="success">
+  <div class="glass card">
+    <span class="success-icon">🎉</span>
+    <h2 class="display">It's a Date!</h2>
+    <p>Your answer has been sent. Can't wait for this special moment together 💕</p>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────────
+const WA_NUMBER = "916372051154";
+
+// ── PARTICLES ───────────────────────────────────────────────
+(function() {
+  const symbols = ['💜','✨','🌸','💫','🌺','💕','⭐','🎀'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = symbols[i % symbols.length];
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.animationDuration = (10 + Math.random() * 12) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.fontSize = (0.8 + Math.random() * 0.8) + 'rem';
+    document.body.appendChild(p);
+  }
+})();
+
+// ── STATE ────────────────────────────────────────────────────
+let selectedPlace = '';
+
+// ── SCREEN NAV ───────────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+
+  if (id === 'pickdate') {
+    // Set min date to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('pickedDate').min = today;
+    document.getElementById('chosenPlace1').textContent = '📍 ' + selectedPlace;
+  }
+  if (id === 'picktime') {
+    document.getElementById('chosenPlace2').textContent = '📍 ' + selectedPlace;
+  }
+  if (id === 'confirm') {
+    fillSummary();
+  }
+}
+
+// ── RESTAURANT SELECT ────────────────────────────────────────
+function selectPlace(el, name, emoji) {
+  document.querySelectorAll('.place-item').forEach(i => i.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPlace = name;
+  const btn = document.getElementById('nextToDate');
+  btn.style.opacity = '1';
+  btn.style.pointerEvents = 'auto';
+}
+
+// ── DATE CHECK ───────────────────────────────────────────────
+function checkDate() {
+  const val = document.getElementById('pickedDate').value;
+  const btn = document.getElementById('nextToTime');
+  if (val) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  }
+}
+
+// ── TIME CHECK ───────────────────────────────────────────────
+function checkTime() {
+  const val = document.getElementById('pickedTime').value;
+  const btn = document.getElementById('nextToConfirm');
+  if (val) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  }
+}
+
+// ── SUMMARY ──────────────────────────────────────────────────
+function fillSummary() {
+  const dateVal = document.getElementById('pickedDate').value;
+  const timeVal = document.getElementById('pickedTime').value;
+  const dateStr = new Date(dateVal + 'T12:00:00').toLocaleDateString('en-IN', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+  const [h, m] = timeVal.split(':');
+  const hour = parseInt(h);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const h12 = ((hour % 12) || 12) + ':' + m + ' ' + ampm;
+  document.getElementById('sumPlace').textContent = selectedPlace;
+  document.getElementById('sumDate').textContent = dateStr;
+  document.getElementById('sumTime').textContent = h12;
+}
+
+// ── SEND ─────────────────────────────────────────────────────
+function sendConfirm() {
+  const dateVal = document.getElementById('pickedDate').value;
+  const timeVal = document.getElementById('pickedTime').value;
+  const dateStr = new Date(dateVal + 'T12:00:00').toLocaleDateString('en-IN', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+  const [h, m] = timeVal.split(':');
+  const hour = parseInt(h);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const h12 = ((hour % 12) || 12) + ':' + m + ' ' + ampm;
+
+  const msg =
+    `💌 *Ok let's go* 🎉\n\n` +
+    `📍 *Place:* ${selectedPlace}\n` +
+    `📅 *Date:* ${dateStr}\n` +
+    `⏰ *Time:* ${h12}\n\n` +
+    `Let's make it count! 🙌`;
+
+  goTo('success');
+  launchConfetti();
+
+  // Open WhatsApp — pre-filled, she just taps Send once
+  setTimeout(() => {
+    window.location.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }, 1000);
+}
+
+// ── NO BUTTON DODGE ──────────────────────────────────────────
+let noScale = 1;
+let noClicks = 0;
+
+// Goku teleport sound
+function playGoku() {
+  try {
+    const a = new Audio('https://www.myinstants.com/media/sounds/instant-transmission.mp3');
+    a.volume = 0.5;
+    a.play().catch(() => {});
+  } catch(e) {}
+}
+
+function dodgeNo(e) {
+  e.preventDefault();
+  playGoku();
+  noClicks++;
+  noScale = Math.max(0.25, noScale - 0.13);
+
+  const btn = document.getElementById('no-btn');
+  const card = btn.closest('.card');
+  card.style.position = 'relative';
+
+  // Make card tall enough to dodge in
+  if (!card.style.minHeight) card.style.minHeight = '360px';
+
+  const cw = card.offsetWidth - btn.offsetWidth - 30;
+  const ch = card.offsetHeight - btn.offsetHeight - 20;
+  const rx = 10 + Math.random() * Math.max(10, cw);
+  const ry = 10 + Math.random() * Math.max(10, ch);
+
+  btn.style.position = 'absolute';
+  btn.style.left = rx + 'px';
+  btn.style.top = ry + 'px';
+  btn.style.transform = `scale(${noScale})`;
+  btn.style.opacity = noScale < 0.4 ? noScale : 1;
+
+  if (noScale <= 0.25) btn.style.pointerEvents = 'none';
+}
+
+// ── CONFETTI ─────────────────────────────────────────────────
+function launchConfetti() {
+  const colors = ['#e879f9','#a855f7','#06b6d4','#f43f5e','#fbbf24','#34d399'];
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+    c.style.width = c.style.height = (6 + Math.random() * 10) + 'px';
+    c.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+    c.style.animationDelay = (Math.random() * 0.8) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+</script>
+</body>
+</html>
